@@ -1,92 +1,103 @@
 {
   "series": {
     "twdusd": {
-      "last_success": "2026-11-27 18:42 UTC",
+      "last_success": "2026-11-29 21:39 UTC",
       "n_obs": 2720,
       "latest_date": "2026-11-20",
       "latest_value": 32.97,
       "status": "ok",
-      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXTAUS&cosd=2016-01-01"
+      "url": "https://www.federalreserve.gov/releases/h10/hist/dat00_ta.htm",
+      "used": "raw"
     },
     "reer": {
-      "last_success": "2026-11-27 18:42 UTC",
+      "last_success": "2026-11-29 21:39 UTC",
       "n_obs": 130,
       "latest_date": "2026-10",
       "latest_value": 95.84,
       "status": "ok",
-      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_EER/1.0/M.R.B.TW?format=csv&startPeriod=2016-01"
+      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_EER/1.0/M.R.B.TW?format=csv&startPeriod=2016-01",
+      "used": "raw"
     },
     "ca_gdp": {
-      "last_success": "2026-11-27 18:42 UTC",
-      "n_obs": 22,
-      "latest_date": "2031",
-      "latest_value": 19.8,
+      "last_success": "2026-11-29 21:39 UTC",
+      "n_obs": 43,
+      "latest_date": "2026-Q3",
+      "latest_value": 24.65,
       "status": "ok",
-      "url": "https://www.imf.org/external/datamapper/api/v1/BCA_NGDPD/TWN"
+      "url": "https://www.cbc.gov.tw/public/data/OpenData/經研處/BPA2Q01.csv",
+      "used": "raw"
     },
     "exports_yoy": {
-      "last_success": "2026-11-27 18:42 UTC",
+      "last_success": "2026-11-29 21:39 UTC",
       "n_obs": 130,
       "latest_date": "2026-10",
       "latest_value": 58.92,
       "status": "ok",
-      "url": "https://web02.mof.gov.tw/njswww/webMain.aspx?sys=220&ym=9000&kind=21&type=4&funid=i8101&cycle=41&outmode=12&compmode=00&outkind=1&fld0=1&codlst0=11001001&utf=1"
+      "url": "https://web02.mof.gov.tw/njswww/webMain.aspx?sys=220&ym=9000&kind=21&type=4&funid=i8101&cycle=41&outmode=12&compmode=00&outkind=1&fld0=1&codlst0=11001001&utf=1",
+      "used": "raw"
     },
     "exports_level": {
-      "last_success": "2026-11-27 18:42 UTC",
+      "last_success": "2026-11-29 21:39 UTC",
       "n_obs": 130,
       "latest_date": "2026-10",
       "latest_value": 96.76,
       "status": "ok",
-      "url": "https://web02.mof.gov.tw/njswww/webMain.aspx?sys=220&ym=9000&kind=21&type=4&funid=i8101&cycle=41&outmode=12&compmode=00&outkind=1&fld0=1&codlst0=11001001&utf=1"
+      "url": "https://web02.mof.gov.tw/njswww/webMain.aspx?sys=220&ym=9000&kind=21&type=4&funid=i8101&cycle=41&outmode=12&compmode=00&outkind=1&fld0=1&codlst0=11001001&utf=1",
+      "used": "raw"
     },
     "trade_balance": {
-      "last_success": "2026-11-27 18:42 UTC",
+      "last_success": "2026-11-29 21:39 UTC",
       "n_obs": 130,
       "latest_date": "2026-10",
       "latest_value": 27.875,
       "status": "ok",
-      "url": "https://web02.mof.gov.tw/njswww/webMain.aspx?sys=220&ym=9000&kind=21&type=4&funid=i8101&cycle=41&outmode=12&compmode=00&outkind=1&fld0=1&codlst0=11001001&utf=1"
+      "url": "https://web02.mof.gov.tw/njswww/webMain.aspx?sys=220&ym=9000&kind=21&type=4&funid=i8101&cycle=41&outmode=12&compmode=00&outkind=1&fld0=1&codlst0=11001001&utf=1",
+      "used": "raw"
     },
     "cpi_headline": {
-      "last_success": "2026-11-27 18:42 UTC",
+      "last_success": "2026-11-29 21:39 UTC",
       "n_obs": 130,
       "latest_date": "2026-10",
       "latest_value": 2.33,
       "status": "ok",
-      "url": "https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sys=220&funid=A030101015&outmode=3&ym=10501&ymt=12012&cycle=1&outkind=11&compmode=2&fldlst=1&utf=1"
+      "url": "https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sys=220&funid=A030101015&outmode=3&ym=10501&ymt=12012&cycle=1&outkind=11&compmode=2&fldlst=1&utf=1",
+      "used": "raw"
     },
     "cpi_core": {
-      "last_success": "2026-11-27 18:42 UTC",
+      "last_success": "2026-11-29 21:39 UTC",
       "n_obs": 130,
       "latest_date": "2026-10",
       "latest_value": 2.23,
       "status": "ok",
-      "url": "https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sys=220&funid=A030103015&outmode=3&ym=10501&ymt=12012&cycle=1&outkind=11&compmode=2&fldlst=001&utf=1"
+      "url": "https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sys=220&funid=A030103015&outmode=3&ym=10501&ymt=12012&cycle=1&outkind=11&compmode=2&fldlst=001&utf=1",
+      "used": "raw"
     },
     "gdp_growth": {
-      "last_success": "2026-11-27 18:42 UTC",
+      "last_success": "2026-11-29 21:39 UTC",
       "n_obs": 43,
       "latest_date": "2026-Q3",
       "latest_value": 14.39,
       "status": "ok",
-      "url": "https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sys=220&funid=A018101010&outmode=3&ym=10501&ymt=12004&cycle=2&outkind=11&compmode=0&fldlst=001&utf=1"
+      "url": "https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sys=220&funid=A018101010&outmode=3&ym=10501&ymt=12004&cycle=2&outkind=11&compmode=0&fldlst=001&utf=1",
+      "used": "raw"
     },
     "policy_rate": {
-      "last_success": "2026-11-27 18:42 UTC",
+      "last_success": "2026-11-29 21:39 UTC",
       "n_obs": 131,
       "latest_date": "2026-11",
       "latest_value": 2.0,
       "status": "ok",
-      "url": "https://www.cbc.gov.tw/public/data/OpenData/經研處/EG28D01.csv"
+      "url": "https://www.cbc.gov.tw/public/data/OpenData/經研處/EG28D01.csv",
+      "used": "raw"
     },
     "fx_reserves": {
-      "last_success": "2026-11-27 18:42 UTC",
+      "last_success": "2026-11-29 21:39 UTC",
       "n_obs": 130,
       "latest_date": "2026-10",
       "latest_value": 596.44,
       "status": "ok",
-      "url": "https://www.cbc.gov.tw/public/data/OpenData/WebF3.csv"
+      "url": "https://www.cbc.gov.tw/public/data/OpenData/WebF3.csv",
+      "used": "raw"
     }
   },
   "extra": {
@@ -95,8 +106,8 @@
       "rate": 2.0
     }
   },
-  "mode_note": "Offline build at 2026-11-27 18:42 UTC: parsed from raw source files saved earlier, not a live download. The scheduled GitHub run replaces this.",
-  "last_run": "2026-11-27 18:42 UTC",
-  "last_successful_refresh": "2026-11-27 18:42 UTC",
+  "mode_note": "Offline build at 2026-11-29 21:39 UTC: parsed from raw source files saved earlier, not a live download. The scheduled GitHub run replaces this.",
+  "last_run": "2026-11-29 21:39 UTC",
+  "last_successful_refresh": "2026-11-29 21:39 UTC",
   "last_run_failures": 0
 }

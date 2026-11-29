@@ -21,9 +21,9 @@ AI coding agent: **Claude (Anthropic)**, used as an agent that could write and r
 > **Indicators (8), primary sources only, sample from January 2016:**
 > 1. Real GDP growth, YoY %, quarterly (DGBAS)
 > 2. Merchandise exports, YoY % change in US$ value, monthly (Ministry of Finance; compute YoY yourself from the levels and state the formula)
-> 3. Current account balance, % of GDP, annual, with IMF projections visually distinguished (IMF WEO)
+> 3. Current account balance, % of GDP, rolling 4-quarter sums (Central Bank BoP current account ÷ DGBAS nominal GDP in US$)
 > 4. Foreign exchange reserves, US$ bn, end of month (Central Bank of the ROC (Taiwan))
-> 5. TWD per USD, daily (Federal Reserve H.10 via FRED). State the quotation convention: a rise = TWD depreciation.
+> 5. TWD per USD, daily (Federal Reserve H.10 page; FRED as backup). State the quotation convention: a rise = TWD depreciation.
 > 6. Real effective exchange rate, broad, 2020 = 100, monthly (BIS). State that a rise = real appreciation.
 > 7. CBC discount rate, converted from change dates to the rate in effect at each month end (CBC)
 > 8. Headline and core CPI inflation, YoY %, monthly (DGBAS)
@@ -36,7 +36,14 @@ AI coding agent: **Claude (Anthropic)**, used as an agent that could write and r
 >
 > Follow the layout of the course example (Colombia dashboard): pairs of small line charts grouped by theme.
 
-## 4. How the AI was used (for transparency)
+## 4. Follow-up instruction after the first live run
+
+> *[shared the GitHub Actions log: FRED timed out and the IMF API returned 403 Forbidden; the page build then crashed]*
+> Fix it.
+
+The agent switched both series to sources that allow cloud servers, shortened the retries, and made the page show "data unavailable" for a missing series instead of crashing.
+
+## 5. How the AI was used (for transparency)
 
 - The agent found and tested the data endpoints for each agency, including undocumented query URLs for the DGBAS statistical database, and fixed parsing issues it found (ROC calendar dates, the CBC "2021.1 = October" date quirk, an end-date bug in the quarterly GDP query).
 - It wrote `fetch_data.py`, `build_dashboard.py` and the workflow, then ran the parsers on a real data snapshot to build the example dashboard.

@@ -36,11 +36,11 @@ CHARTS = [
      "note": "Transformation: 100 × (exports in month t ÷ exports in the same month a year earlier − 1), computed from US$-million levels. YoY removes seasonality; Lunar New Year timing can still move Jan/Feb."},
 
     {"section": "2 · How big is the external surplus?",
-     "id": "ca", "title": "Current account balance", "units": "% of GDP",
-     "series": [("ca_gdp", "Actual", BLUE)], "kind": "bar_proj",
-     "freq": "Annual", "source": "IMF World Economic Outlook database (DataMapper API, BCA_NGDPD)",
-     "link": "https://www.imf.org/external/datamapper/BCA_NGDPD@WEO/TWN",
-     "note": "Positive = surplus. Bars from the current year onward are IMF projections (hatched). No transformation."},
+     "id": "ca", "title": "Current account balance", "units": "% of GDP, rolling 4 quarters",
+     "series": [("ca_gdp", "Current account", BLUE)], "kind": "bar",
+     "freq": "Quarterly", "source": "Central Bank of the ROC (Taiwan), balance of payments (BPA2Q01); DGBAS nominal GDP in US$",
+     "link": "https://www.cbc.gov.tw/public/data/OpenData/經研處/BPA2Q01.csv",
+     "note": "Transformation: (sum of the current account over the last 4 quarters) ÷ (sum of nominal GDP in US$ over the same 4 quarters) × 100. Positive = surplus."},
     {"id": "reserves", "title": "Foreign exchange reserves", "units": "US$ billions, end of month",
      "series": [("fx_reserves", "FX reserves", BLUE)], "kind": "line",
      "freq": "Monthly", "source": "Central Bank of the Republic of China (Taiwan), Foreign Exchange Department",
@@ -50,8 +50,8 @@ CHARTS = [
     {"section": "3 · What is the currency doing?",
      "id": "twd", "title": "Nominal exchange rate", "units": "New Taiwan dollars per 1 US dollar",
      "series": [("twdusd", "TWD per USD", BLUE)], "kind": "line",
-     "freq": "Daily (business days)", "source": "Federal Reserve Board, H.10 (noon buying rates in New York), via FRED series DEXTAUS",
-     "link": "https://fred.stlouisfed.org/series/DEXTAUS",
+     "freq": "Daily (business days)", "source": "Federal Reserve Board, H.10 release (noon buying rates in New York); FRED DEXTAUS as backup",
+     "link": "https://www.federalreserve.gov/releases/h10/hist/dat00_ta.htm",
      "note": "Quotation: TWD per USD (indirect for Taiwan). A RISE means the TWD WEAKENS. No transformation."},
     {"id": "reer", "title": "Real effective exchange rate", "units": "Index, 2020 = 100 (broad basket, 64 economies)",
      "series": [("reer", "REER", BLUE)], "kind": "line", "ref": 100,
@@ -185,8 +185,12 @@ def main():
 
     cards, figs, current_section = [], {}, None
     for c in CHARTS:
-        traces, latest = chart_payload(c, meta)
-        figs[c["id"]] = {"data": traces, "layout": layout(c)}
+        try:
+            traces, latest = chart_payload(c, meta)
+            figs[c["id"]] = {"data": traces, "layout": layout(c)}
+        except FileNotFoundError:
+            latest = "data unavailable: the source could not be downloaded yet (see refresh log)"
+            figs[c["id"]] = {"data": [], "layout": layout(c)}
         s_ids = [s[0] for s in c["series"]]
         status = "stale" if any(meta["series"].get(s, {}).get("status") == "stale" for s in s_ids) else "ok"
         csv_links = " ".join(f'<a href="data/{s}.csv">{s}.csv</a>' for s in s_ids)
@@ -214,7 +218,7 @@ def main():
     # status table + refresh log
     rows = []
     for sid, s in meta["series"].items():
-        ld = pretty(str(s['latest_date'])) + (" (IMF projection horizon)" if sid == "ca_gdp" else "")
+        ld = pretty(str(s['latest_date']))
         rows.append(f"<tr><td>{sid}</td><td>{ld}</td><td>{s['latest_value']}</td>"
                     f"<td>{s['n_obs']}</td><td>{s['last_success']}</td><td class='{s['status']}'>{s['status']}</td></tr>")
     log_lines = []
@@ -300,7 +304,7 @@ TEMPLATE = """<!DOCTYPE html>
 <details><summary>Refresh log (most recent 30 entries)</summary>
 <table><thead><tr><th>Run (UTC)</th><th>Series</th><th>Status</th><th>Obs.</th><th>Latest obs.</th><th>Value</th></tr></thead>
 <tbody>{log_rows}</tbody></table></details>
-<footer>Sample: January 2016 onward (current-account chart from 2010). All data come from official primary sources linked on each chart.
+<footer>Sample: January 2016 onward. All data come from official primary sources linked on each chart.
 Built with Python + Plotly; refreshed automatically by a scheduled GitHub Actions workflow.</footer>
 </div>
 <script>

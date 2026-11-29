@@ -2,7 +2,7 @@
 
 **Question:** Is Taiwan's AI-server export boom strengthening the New Taiwan dollar, and how is the central bank responding?
 
-The dashboard shows 8 indicators from primary sources (DGBAS, Ministry of Finance, Central Bank of the ROC (Taiwan), Federal Reserve H.10, BIS and IMF). It refreshes every day through GitHub Actions and is published with GitHub Pages.
+The dashboard shows 8 indicators from primary sources (DGBAS, Ministry of Finance, Central Bank of the ROC (Taiwan), Federal Reserve H.10 and BIS). It refreshes every day through GitHub Actions and is published with GitHub Pages.
 
 | File | What it does |
 |---|---|
@@ -35,4 +35,5 @@ python build_dashboard.py   # build docs/index.html, then open it in a browser
 
 - The example page in `docs/` was built from a snapshot downloaded on 27 Nov 2026 (`python fetch_data.py --from-raw`). The first GitHub run replaces it with a live download.
 - The DGBAS and MOF query URLs are not formally documented APIs. If an agency changes its site, that series is flagged **stale** on the dashboard and the failure appears in the Actions log and `data/refresh_log.csv`. The other series keep updating.
+- FRED and the IMF API block GitHub's servers, so the dashboard uses the Fed's own H.10 page (FRED only as backup) and the central bank's balance-of-payments data.
 - FX-reserve changes mix intervention with valuation effects, so they are only a rough proxy for intervention.

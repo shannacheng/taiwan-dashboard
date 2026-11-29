@@ -4,13 +4,13 @@
 
 Each value below was read from the dashboard's own CSV output and compared with the
 **original publisher's** web page (not the API the pipeline downloads from).
-Checked on 27 Nov 2026. Screenshots are in `evidence/`.
+Checked on 27 Nov 2026 (current account and TWD source re-checked 29 Nov 2026). Screenshots are in `evidence/`.
 
 | # | Series (chart) | Observation checked | Dashboard value | Value on original source | Original source page | Match | Screenshot |
 |---|---|---|---|---|---|---|---|
-| 1 | TWD per USD | 20 Nov 2026 | 32.97 | 32.9700 | Federal Reserve Board, H.10 historical rates for the New Taiwan dollar (federalreserve.gov/releases/h10/hist/dat00_ta.htm) | ✅ | `1_twdusd_fed_h10.jpg` |
+| 1 | TWD per USD | 20 Nov 2026 | 32.97 | 32.9700 | Federal Reserve Board, H.10 historical rates for the New Taiwan dollar (federalreserve.gov/releases/h10/hist/dat00_ta.htm). This page is now also the download source. | ✅ | `1_twdusd_fed_h10.jpg` |
 | 2 | Real effective exchange rate (broad, 2020=100) | Oct 2026 | 95.84 | 95.840 | BIS Data Portal, series M.R.B.TW, table view | ✅ | `2_reer_bis_portal.jpg` |
-| 3 | Current account, % of GDP | 2026 (IMF projection, Oct 2026 WEO) | 22.0 | 22 | IMF DataMapper, WEO October 2026, list view: "Taiwan Province of China" | ✅ | `3_current_account_imf.jpg` |
+| 3 | Current account, % of GDP (rolling 4 quarters) | 2026 Q3 | 24.65% | CBC current account 2025Q4–2026Q3 = 69,690 + 62,586 + 57,552 + 68,785 = US$258,613 mn; DGBAS nominal GDP, same quarters = 259,465 + 253,801 + 257,559 + 278,256 = US$1,049,081 mn; 258,613 ÷ 1,049,081 = **24.65%** (recomputed by hand from the two official files) | CBC open data BPA2Q01 (balance of payments, quarterly); DGBAS national accounts | ✅ | — |
 | 4 | Merchandise exports | Oct 2026 | level US$96.76 bn; YoY +58.92% | US$967.6億 (=96.76 bn); +58.9% YoY | Ministry of Finance press release "115年10月海關進出口貿易初步統計" (9 Nov 2026) | ✅ (this also checks our YoY transformation) | `4_exports_mof_release.jpg` |
 | 5 | CPI inflation, headline and core | Oct 2026 | 2.33% / 2.23% | 2.33% / 2.23% | DGBAS key indicators page, CPI (stat.gov.tw) | ✅ | `5_cpi_dgbas.jpg` |
 | 6 | Real GDP growth | 2026 Q3 (preliminary) | 14.39% | 14.39% | DGBAS key indicators page, economic growth (stat.gov.tw) | ✅ | `6_gdp_dgbas.jpg` |
@@ -22,6 +22,8 @@ Parser checks I also ran:
 - The CBC reserves CSV writes October as `2021.1` (a dropped trailing zero). The parser treats a one-digit month as ×10, and the output has exactly 12 months for every full year from 2016 to 2025.
 - The MOF trade file mixes annual totals and year-to-date rows (e.g. `115年 (1~10月)`) with monthly rows. Only monthly rows are kept.
 - DGBAS and MOF dates use the ROC (Minguo) calendar (115年 = 2026). They are converted by adding 1911.
+
+**Note on sources.** The first GitHub run (29 Nov 2026) showed that FRED (time-out) and the IMF API (403 Forbidden) block GitHub's cloud servers. TWD/USD now downloads from the Federal Reserve's own H.10 page, with FRED as a backup. The current account now uses Taiwan's central bank balance-of-payments data instead of the IMF WEO. (An IMF cross-check on 27 Nov 2026 showed 22% of GDP for 2026, consistent with these figures.)
 
 ## 2. Refresh demonstration
 

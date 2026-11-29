@@ -89,10 +89,42 @@ def parse_bis_reer(text):
     return {"reer": sorted(rows)}
 
 
-def parse_imf_ca(text):
-    j = json.loads(text)
-    vals = j["values"]["BCA_NGDPD"]["TWN"]
-    return {"ca_gdp": sorted((y, float(v)) for y, v in vals.items() if int(y) >= 2010)}
+MON = {m: i + 1 for i, m in enumerate("JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split())}
+
+
+def parse_fed_h10(text):
+    """Federal Reserve H.10 historical page for the TWD: rows like '20-NOV-26 | 32.9700' ('ND' = no data)."""
+    rows = []
+    for d, v in re.findall(r"(\d{1,2}-[A-Z]{3}-\d{2})\s*</th>\s*<td[^>]*>\s*([\d.]+|ND)\s*<", text):
+        if v == "ND":
+            continue
+        dd, mon, yy = d.split("-")
+        year = 2000 + int(yy) if int(yy) < 70 else 1900 + int(yy)
+        if year >= START_YEAR:
+            rows.append((f"{year}-{MON[mon]:02d}-{int(dd):02d}", float(v)))
+    return {"twdusd": sorted(rows)}
+
+
+def parse_current_account(texts):
+    """Current account (CBC balance of payments, US$ mn, quarterly) divided by nominal GDP
+    (DGBAS, US$ mn, quarterly). Transformation: rolling 4-quarter sums, CA / GDP x 100."""
+    ca_text, gdp_text = texts
+    ca = {}
+    for r in csv.reader(io.StringIO(ca_text)):
+        if len(r) >= 2 and re.fullmatch(r"\d{4}Q[1-4]", r[0].strip()):
+            v = _num(r[1])
+            if v is not None:
+                ca[r[0].strip().replace("Q", "-Q")] = v
+    gdp = dict(_dgbas_rows_all(gdp_text, _roc_quarter))
+    keys = sorted(k for k in ca if k in gdp)
+    out = []
+    for i in range(3, len(keys)):
+        win = keys[i - 3:i + 1]
+        if int(win[-1][:4]) >= START_YEAR:
+            out.append((win[-1], round(100 * sum(ca[k] for k in win) / sum(gdp[k] for k in win), 2)))
+    if not out:
+        raise ValueError("current account: no overlapping quarters")
+    return {"ca_gdp": out}
 
 
 def parse_mof_trade(text):
@@ -130,6 +162,16 @@ def _dgbas_rows(text, labeler):
         v = _num(row[1])
         if d and v is not None and int(d[:4]) >= START_YEAR:
             rows.append((d, v))
+    return rows
+
+
+def _dgbas_rows_all(text, labeler):
+    rows = []
+    for row in csv.reader(io.StringIO(text)):
+        if len(row) >= 2:
+            d, v = labeler(row[0]), _num(row[1])
+            if d and v is not None:
+                rows.append((d, v))
     return rows
 
 
@@ -189,12 +231,15 @@ DGBAS = "https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx"
 def sources():
     end = f"{roc_now() + 5}12"  # far-future end date: DGBAS returns everything up to the latest release
     return [
-        {"id": "twdusd", "url": f"https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXTAUS&cosd={START_YEAR}-01-01",
-         "parse": parse_twdusd},
+        {"id": "twdusd", "url": "https://www.federalreserve.gov/releases/h10/hist/dat00_ta.htm",
+         "parse": parse_fed_h10, "html_ok": True,
+         "fallback": {"url": f"https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXTAUS&cosd={START_YEAR}-01-01",
+                      "parse": parse_twdusd}},
         {"id": "reer", "url": f"https://stats.bis.org/api/v2/data/dataflow/BIS/WS_EER/1.0/M.R.B.TW?format=csv&startPeriod={START_YEAR}-01",
          "parse": parse_bis_reer},
-        {"id": "ca_gdp", "url": "https://www.imf.org/external/datamapper/api/v1/BCA_NGDPD/TWN",
-         "parse": parse_imf_ca},
+        {"id": "ca_gdp", "url": "https://www.cbc.gov.tw/public/data/OpenData/經研處/BPA2Q01.csv",
+         "url2": f"{DGBAS}?sys=220&funid=A018101010&outmode=3&ym={START_YEAR - 1911 - 1}01&ymt={roc_now() + 5}04&cycle=2&outkind=11&compmode=0&fldlst=00001&utf=1",
+         "parse": parse_current_account},
         {"id": "mof_trade", "url": "https://web02.mof.gov.tw/njswww/webMain.aspx?sys=220&ym=9000&kind=21&type=4&funid=i8101&cycle=41&outmode=12&compmode=00&outkind=1&fld0=1&codlst0=11001001&utf=1",
          "parse": parse_mof_trade},
         {"id": "cpi_headline", "url": f"{DGBAS}?sys=220&funid=A030101015&outmode=3&ym={START_YEAR - 1911}01&ymt={end}&cycle=1&outkind=11&compmode=2&fldlst=1&utf=1",
@@ -219,20 +264,57 @@ def decode(content: bytes) -> str:
     return content.decode("utf-8", errors="replace")
 
 
-def download(url: str, tries: int = 3) -> str:
+def download(url: str, tries: int = 2, html_ok: bool = False) -> str:
     last = None
     for i in range(tries):
         try:
-            r = requests.get(url, headers=HEADERS, timeout=60)
+            r = requests.get(url, headers=HEADERS, timeout=(10, 30))
             r.raise_for_status()
             text = decode(r.content)
-            if text.lstrip().lower().startswith(("<!doctype", "<html", "<?xml")):
+            if not html_ok and text.lstrip().lower().startswith(("<!doctype", "<html", "<?xml")):
                 raise ValueError("source returned HTML/XML instead of data")
             return text
         except Exception as e:  # noqa: BLE001
             last = e
-            time.sleep(5 * (i + 1))
+            if i + 1 < tries:
+                time.sleep(3)
     raise RuntimeError(f"download failed after {tries} tries: {last}")
+
+
+def fetch_source(src, from_raw: bool):
+    """Return parsed series for one source; tries the fallback URL if the main one fails."""
+    raw_file = RAW / f"{src['id']}.txt"
+    if from_raw:
+        texts = [raw_file.read_text(encoding="utf-8")]
+        if src.get("url2"):
+            texts.append((RAW / f"{src['id']}_2.txt").read_text(encoding="utf-8"))
+        try:
+            parsed = src["parse"](texts if len(texts) > 1 else texts[0])
+            if not any(v for k, v in parsed.items() if not k.startswith("_")):
+                raise ValueError("empty")
+        except Exception:  # noqa: BLE001  (raw file saved from the fallback source)
+            if not src.get("fallback"):
+                raise
+            parsed = src["fallback"]["parse"](texts[0])
+        return parsed, "raw"
+    try:
+        text = download(src["url"], html_ok=src.get("html_ok", False))
+        if src.get("url2"):
+            text2 = download(src["url2"])
+            (RAW / f"{src['id']}_2.txt").write_text(text2, encoding="utf-8")
+            parsed = src["parse"]([text, text2])
+        else:
+            parsed = src["parse"](text)
+        raw_file.write_text(text, encoding="utf-8")
+        return parsed, src["url"]
+    except Exception as e:  # noqa: BLE001
+        fb = src.get("fallback")
+        if not fb:
+            raise
+        print(f"      {src['id']}: main source failed ({str(e)[:120]}); trying fallback")
+        text = download(fb["url"])
+        raw_file.write_text(text, encoding="utf-8")
+        return fb["parse"](text), fb["url"]
 
 
 def write_series(sid, rows):
@@ -255,12 +337,8 @@ def main():
     log_rows, n_ok, n_fail = [], 0, 0
 
     for src in sources():
-        raw_file = RAW / f"{src['id']}.txt"
         try:
-            text = raw_file.read_text(encoding="utf-8") if args.from_raw else download(src["url"])
-            if not args.from_raw:
-                raw_file.write_text(text, encoding="utf-8")
-            parsed = src["parse"](text)
+            parsed, used_url = fetch_source(src, args.from_raw)
             for sid, rows in parsed.items():
                 if sid.startswith("_"):
                     meta.setdefault("extra", {})[sid[1:]] = rows
@@ -270,7 +348,7 @@ def main():
                 write_series(sid, rows)
                 meta["series"][sid] = {"last_success": run_time, "n_obs": len(rows),
                                        "latest_date": rows[-1][0], "latest_value": rows[-1][1],
-                                       "status": "ok", "url": src["url"]}
+                                       "status": "ok", "url": src["url"], "used": used_url}
                 log_rows.append([run_time, sid, "ok", len(rows), rows[-1][0], rows[-1][1], ""])
                 print(f"OK    {sid:14s} n={len(rows):5d}  latest {rows[-1][0]} = {rows[-1][1]}")
             n_ok += 1
