@@ -29,16 +29,29 @@ Parser checks I also ran:
 
 **Failure handling (tested).** I deliberately corrupted one source (REER) and re-ran the pipeline. The other 8 sources updated. REER kept its previous data and was flagged `stale` on the dashboard. "Last successful refresh" stayed at the previous fully successful run. The log recorded `FAILED (kept previous data)`.
 
-**Scheduled refresh on GitHub (to be completed after setup):**
-1. In the repository, open **Actions → Refresh Taiwan dashboard → Run workflow**.
-2. When the run turns green, open it and expand the *Download data from the sources* step. It prints one line per series:
-   ```
-   OK    twdusd         n= 2720  latest 2026-11-20 = 32.97
-   OK    reer           n=  130  latest 2026-10 = 95.84
-   ...
-   Run 2026-11-28 09:17 UTC: 9 sources OK, 0 failed.
-   ```
-3. Screenshot that log, and the dashboard header showing **Last successful refresh** with the new time. Add both screenshots here.
-4. The commit history will show a "Data refresh <timestamp>" commit for each run, and `data/refresh_log.csv` keeps a permanent per-series log.
+**Scheduled refresh on GitHub: successful run.**
 
-The values need not change between runs if no source has published new data. The refresh time still updates.
+- Live dashboard: https://shannacheng.github.io/taiwan-dashboard/
+- Workflow: *Refresh Taiwan dashboard* (`.github/workflows/refresh.yml`). It runs daily at 09:17 UTC and can also be started manually.
+- Run #1 (29 Nov 2026, 21:24 UTC) **failed**. FRED timed out, the IMF API returned 403 Forbidden, and the page build then stopped on the missing file. I switched both sources (see the note above) and made the build skip missing series.
+- Run #2 (29 Nov 2026, 22:04 UTC) **succeeded in 21 seconds**. The log printed `OK` for every series and `9 sources OK, 0 failed`. `data/refresh_log.csv` in the repository records the run:
+
+```
+run_time_utc,series,status,n_obs,latest_obs,latest_value
+2026-11-29 22:04 UTC,twdusd,ok,2720,2026-11-20,32.97
+2026-11-29 22:04 UTC,reer,ok,130,2026-10,95.84
+2026-11-29 22:04 UTC,ca_gdp,ok,43,2026-Q3,24.65
+2026-11-29 22:04 UTC,exports_yoy,ok,130,2026-10,58.92
+2026-11-29 22:04 UTC,exports_level,ok,130,2026-10,96.76
+2026-11-29 22:04 UTC,trade_balance,ok,130,2026-10,27.875
+2026-11-29 22:04 UTC,cpi_headline,ok,130,2026-10,2.33
+2026-11-29 22:04 UTC,cpi_core,ok,130,2026-10,2.23
+2026-11-29 22:04 UTC,gdp_growth,ok,43,2026-Q3,14.39
+2026-11-29 22:04 UTC,policy_rate,ok,131,2026-11,2.0
+2026-11-29 22:04 UTC,fx_reserves,ok,130,2026-10,596.44
+```
+
+- The dashboard header shows **Last successful refresh: 2026-11-29 22:04 UTC**. Each chart shows its own **latest observation** date (e.g. TWD/USD 20 Nov 2026; CPI Oct 2026; GDP 2026 Q3), which is separate from the refresh time.
+- The values match the offline snapshot checked in section 1, as expected: no source released new data between the two.
+
+Screenshots: `evidence/refresh_run_log.png` (GitHub Actions log, *Download data from the sources* step) and `evidence/refresh_dashboard_header.png` (live dashboard header).
