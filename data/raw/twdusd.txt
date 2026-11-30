@@ -21,7 +21,7 @@
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:image" content="/images/Social_Default_Image.jpg" />
 
-    <title>Federal Reserve Board - Foreign Exchange Rates - H.10 - November 23, 2026</title>
+    <title>Federal Reserve Board - Foreign Exchange Rates - H.10 - November 30, 2026</title>
     
     <link href="/css/bootstrap.css" rel="stylesheet" type="text/css">
     <link href="/css/bluesteel-theme.css" rel="stylesheet" type="text/css">
@@ -1372,7 +1372,7 @@
 </div>
 <!-- BEGIN DATA HERE -->
 
-<div class="dates">Release Date: Monday, November 23, 2026     </div>
+<div class="dates">Release Date: Monday, November 30, 2026     </div>
 <h5 class="tablehead">Historical Rates for the New Taiwan Dollar                                      </h5>
 <span class="tableunit">(Rates in New Taiwan dollars per U.S. dollar)                                   </span>
 <div id="data-table-popout="" class="data-table">
@@ -29441,13 +29441,33 @@
 <th id="r1" headers="a1">20-NOV-26 </th>
 <td headers="a2 a1 r1">             32.9700                                                  </td>
 </tr>
+<tr>
+<th id="r1" headers="a1">23-NOV-26 </th>
+<td headers="a2 a1 r1">             32.8700                                                  </td>
+</tr>
+<tr>
+<th id="r1" headers="a1">24-NOV-26 </th>
+<td headers="a2 a1 r1">             32.9100                                                  </td>
+</tr>
+<tr>
+<th id="r1" headers="a1">25-NOV-26 </th>
+<td headers="a2 a1 r1">             33.1400                                                  </td>
+</tr>
+<tr>
+<th id="r1" headers="a1">26-NOV-26 </th>
+<td headers="a2 a1 r1">                  ND                                                  </td>
+</tr>
+<tr>
+<th id="r1" headers="a1">27-NOV-26 </th>
+<td headers="a2 a1 r1">             32.9400                                                  </td>
+</tr>
 </table>
 </div>
 
 
 <a id="back-top" class="icon__backTop icon-backtop" href="#" title="Scroll To Top"><span class="sr-only">Back to Top</span></a>
 <div class="row">
-    <div class="lastUpdate" id="lastUpdate">Last Update: November 23, 2026 </div>
+    <div class="lastUpdate" id="lastUpdate">Last Update: November 30, 2026 </div>
 </div>
 
       <a
@@ -29675,5 +29695,5 @@
         });
       });
     </script>
-  <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a624e8d40fee898c',t:'MTc5NTk4OTg4MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a624e8d40fee898c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+  <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a62d5e285d889181',t:'MTc5NjA3ODU3Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a62d5e285d889181',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
