@@ -1,7 +1,7 @@
 {
   "series": {
     "twdusd": {
-      "last_success": "2026-12-04 18:07 UTC",
+      "last_success": "2026-12-05 18:08 UTC",
       "n_obs": 2724,
       "latest_date": "2026-11-27",
       "latest_value": 32.94,
@@ -10,7 +10,7 @@
       "used": "https://www.federalreserve.gov/releases/h10/hist/dat00_ta.htm"
     },
     "reer": {
-      "last_success": "2026-12-04 18:07 UTC",
+      "last_success": "2026-12-05 18:08 UTC",
       "n_obs": 130,
       "latest_date": "2026-10",
       "latest_value": 95.84,
@@ -19,7 +19,7 @@
       "used": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_EER/1.0/M.R.B.TW?format=csv&startPeriod=2016-01"
     },
     "ca_gdp": {
-      "last_success": "2026-12-04 18:07 UTC",
+      "last_success": "2026-12-05 18:08 UTC",
       "n_obs": 43,
       "latest_date": "2026-Q3",
       "latest_value": 24.65,
@@ -28,7 +28,7 @@
       "used": "https://www.cbc.gov.tw/public/data/OpenData/經研處/BPA2Q01.csv"
     },
     "exports_yoy": {
-      "last_success": "2026-12-04 18:07 UTC",
+      "last_success": "2026-12-05 18:08 UTC",
       "n_obs": 130,
       "latest_date": "2026-10",
       "latest_value": 58.92,
@@ -37,7 +37,7 @@
       "used": "https://web02.mof.gov.tw/njswww/webMain.aspx?sys=220&ym=9000&kind=21&type=4&funid=i8101&cycle=41&outmode=12&compmode=00&outkind=1&fld0=1&codlst0=11001001&utf=1"
     },
     "exports_level": {
-      "last_success": "2026-12-04 18:07 UTC",
+      "last_success": "2026-12-05 18:08 UTC",
       "n_obs": 130,
       "latest_date": "2026-10",
       "latest_value": 96.76,
@@ -46,7 +46,7 @@
       "used": "https://web02.mof.gov.tw/njswww/webMain.aspx?sys=220&ym=9000&kind=21&type=4&funid=i8101&cycle=41&outmode=12&compmode=00&outkind=1&fld0=1&codlst0=11001001&utf=1"
     },
     "trade_balance": {
-      "last_success": "2026-12-04 18:07 UTC",
+      "last_success": "2026-12-05 18:08 UTC",
       "n_obs": 130,
       "latest_date": "2026-10",
       "latest_value": 27.875,
@@ -55,7 +55,7 @@
       "used": "https://web02.mof.gov.tw/njswww/webMain.aspx?sys=220&ym=9000&kind=21&type=4&funid=i8101&cycle=41&outmode=12&compmode=00&outkind=1&fld0=1&codlst0=11001001&utf=1"
     },
     "cpi_headline": {
-      "last_success": "2026-12-04 18:07 UTC",
+      "last_success": "2026-12-05 18:08 UTC",
       "n_obs": 130,
       "latest_date": "2026-10",
       "latest_value": 2.33,
@@ -64,7 +64,7 @@
       "used": "https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sys=220&funid=A030101015&outmode=3&ym=10501&ymt=12012&cycle=1&outkind=11&compmode=2&fldlst=1&utf=1"
     },
     "cpi_core": {
-      "last_success": "2026-12-04 18:07 UTC",
+      "last_success": "2026-12-05 18:08 UTC",
       "n_obs": 130,
       "latest_date": "2026-10",
       "latest_value": 2.23,
@@ -73,7 +73,7 @@
       "used": "https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sys=220&funid=A030103015&outmode=3&ym=10501&ymt=12012&cycle=1&outkind=11&compmode=2&fldlst=001&utf=1"
     },
     "gdp_growth": {
-      "last_success": "2026-12-04 18:07 UTC",
+      "last_success": "2026-12-05 18:08 UTC",
       "n_obs": 43,
       "latest_date": "2026-Q3",
       "latest_value": 14.39,
@@ -82,7 +82,7 @@
       "used": "https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sys=220&funid=A018101010&outmode=3&ym=10501&ymt=12004&cycle=2&outkind=11&compmode=0&fldlst=001&utf=1"
     },
     "policy_rate": {
-      "last_success": "2026-12-04 18:07 UTC",
+      "last_success": "2026-12-05 18:08 UTC",
       "n_obs": 132,
       "latest_date": "2026-12",
       "latest_value": 2.0,
@@ -91,7 +91,7 @@
       "used": "https://www.cbc.gov.tw/public/data/OpenData/經研處/EG28D01.csv"
     },
     "fx_reserves": {
-      "last_success": "2026-12-04 18:07 UTC",
+      "last_success": "2026-12-05 18:08 UTC",
       "n_obs": 131,
       "latest_date": "2026-11",
       "latest_value": 589.64,
@@ -106,7 +106,7 @@
       "rate": 2.0
     }
   },
-  "last_run": "2026-12-04 18:07 UTC",
-  "last_successful_refresh": "2026-12-04 18:07 UTC",
+  "last_run": "2026-12-05 18:08 UTC",
+  "last_successful_refresh": "2026-12-05 18:08 UTC",
   "last_run_failures": 0
 }
